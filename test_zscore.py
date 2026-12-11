@@ -13,5 +13,9 @@ class T(unittest.TestCase):
             m.zscore([2.0, 2.0, 2.0])
 
 
+    def test_sample(self):
+        out = m.zscore([1.0, 2.0, 3.0], sample=True)
+        self.assertEqual(out, [-1.0, 0.0, 1.0])
+
 if __name__ == "__main__":
     unittest.main()

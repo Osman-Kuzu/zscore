@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_zscore.py` passes
 
 ## Later
-- [ ] Sample standard deviation with ddof=1
+- [x] Sample standard deviation with ddof=1
 - [ ] Per-column z-score for a table
 
 ## Not in this repository

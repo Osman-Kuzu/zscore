@@ -28,3 +28,16 @@ The test checks the mean of the output, the sign of the ends, and the flat-serie
 One series. No sample standard deviation (`ddof=1`) and no per-column scoring of a table. Both are unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python zscore.py 1 2 3
+```
+
+```
+[-1.224744871391589, 0.0, 1.224744871391589]
+```
+
+That is the population form, divide by `n`. No arguments still prints the example above.
+
+`zscore(xs, sample=True)` divides by `n - 1`. On `1, 2, 3` that is `[-1.0, 0.0, 1.0]`.
