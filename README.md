@@ -1,32 +1,30 @@
 # zscore
 
-Features on different scales drown each other. zscore uses the population mean and standard deviation.
+Z-score with the population mean and standard deviation. Divide by `n`, not `n - 1`.
 
-Field: Mathematics.
+```python
+import zscore
 
-## Run
-
-```
-python zscore.py
-```
-
-## Output from this machine
-
-```
-[-1.224744871391589, 0.0, 1.224744871391589]
+zscore.zscore([1.0, 2.0, 3.0])
+# [-1.224744871391589, 0.0, 1.224744871391589]
 ```
 
-## Test
+`python zscore.py` prints that list. The middle value is exactly `0` because `2` is the mean.
+
+## What it does
+
+`(x - mean) / sd` for each element. The output has mean 0. A series shorter than 2, or a series whose values are all equal, raises `ValueError`.
+
+## Run the tests
 
 ```
 python -m unittest test_zscore.py
 ```
 
-Those tests passed before this commit.
+The test checks the mean of the output, the sign of the ends, and the flat-series error. It does not pin the exact `±1.2247` digits.
 
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+One series. No sample standard deviation (`ddof=1`) and no per-column scoring of a table. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
